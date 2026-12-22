@@ -13,6 +13,10 @@ updates:
     target-branch: dev
     schedule:
       interval: weekly
+    ignore:
+      # version 10.x and later may not generate release notes correctly
+      # https://github.com/conventional-changelog/conventional-changelog/issues/1495
+      - dependency-name: "conventional-changelog-conventionalcommits"
 
   - package-ecosystem: gradle
     labels: []

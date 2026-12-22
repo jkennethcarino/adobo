@@ -1,7 +1,7 @@
 package dev.jkcarino.adobo.patches.ninegag.misc.sharing
 
 import app.morphe.patcher.StringComparisonType
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.replaceStrings
@@ -21,7 +21,7 @@ val sanitizeShareLinkPatch = patch(
             string("?ref=android", StringComparisonType.CONTAINS) to ""
         )
 
-        AppendQueryParameterFingerprint.method.addInstructionsWithLabels(
+        AppendQueryParameterFingerprint.method.addInstructions(
             index = 0,
             smaliInstructions = """
                 const-string v0, "utm_"
