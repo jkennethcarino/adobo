@@ -9,6 +9,7 @@ internal const val AD_HOSTS = """
     api.imdb.eu-west-1.prod.paets.advertising.amazon.dev
     api2.branch.io
     api3-eu.branch.io
+    braze.com
     cdn.branch.io
     cdn.prod.metrics.imdb.a2z.com
     cdn.prod.metrics.imdb.com
@@ -35,8 +36,6 @@ internal const val AD_HOSTS = """
     logs.us-west-2.amazonaws.com
     mobileanalytics.us-east-1.amazonaws.com
     pagead2.googlesyndication.com
-    sb.scorecardresearch.com
-    sdk.iad-01.braze.com
-    sondheim.braze.com
+    scorecardresearch.com
     www.googleadservices.com
 """

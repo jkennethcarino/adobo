@@ -23,7 +23,7 @@ val removeAdsPatch = patch(
     )
 
     execute {
-        setOf(
+        listOf(
             InflateHtmlViewFingerprint,
             HtmlViewLoadDataImplFingerprint,
             AdvertisingMultiSourceAdWidgetFingerprint,
@@ -33,6 +33,27 @@ val removeAdsPatch = patch(
 
         multiSourceAdWidgetFingerprints.forEach { fingerprint ->
             fingerprint.method.returnEarly()
+        }
+
+        // Applicable only to version 9.3.6 and later
+        IsBrazeAllowedFingerprint.methodOrNull?.returnEarly(false)
+
+        ConfigureBrazeFingerprint.method.returnEarly()
+
+        listOf(
+            IsBrazeActiveFingerprint,
+            PrerollDirectiveGetShowPrerollFingerprint,
+            AdParametersGetShowPreRollFingerprint,
+        ).forEach { fingerprint ->
+            fingerprint.method.returnEarly(false)
+        }
+
+        listOf(
+            GetAppVideoAdRequestFingerprint,
+            GetPromotedVideoAdFragmentFingerprint,
+            GetVerticalVideoDisplayAdFingerprint,
+        ).forEach { fingerprint ->
+            fingerprint.method.returnEarly(null)
         }
 
         // Applicable only to version 9.3.2 and earlier
