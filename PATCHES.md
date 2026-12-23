@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.0.1** (`main`) · **55 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.0.2-dev.1** (`dev`) · **55 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -8,7 +8,7 @@
 
 **Package name:** `com.ninegag.android.app`
 
-**Supported versions:** `8.30.04`, `8.29.08`, `8.26.1`, `8.25.1`, `8.24.8`
+**Supported versions:** `8.30.07`, `8.29.08`, `8.26.1`, `8.25.1`, `8.24.8`
 
 | Patch | Details |
 |---|---|
@@ -51,7 +51,7 @@
 
 **Package name:** `com.reddit.frontpage`
 
-**Supported versions:** `2026.47.0`, `2026.46.0`, `2026.45.0`, `2026.44.0`, `2026.24.0`
+**Supported versions:** `2026.51.0`, `2026.50.0`, `2026.49.0`, `2026.48.2`, `2026.24.0`
 
 | Patch | Details |
 |---|---|

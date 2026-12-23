@@ -1,3 +1,11 @@
+## [2.0.2-dev.1](https://github.com/jkennethcarino/adobo/compare/v2.0.1...v2.0.2-dev.1) (2026-12-23)
+
+### Updated App Support
+
+* **9GAG:** Add support for `8.30.07` ([681697f](https://github.com/jkennethcarino/adobo/commit/681697fbae6746ae2f35949b0c44cb612afb8890))
+* **IMDb:** Add support for the latest version ([3a46daa](https://github.com/jkennethcarino/adobo/commit/3a46daa79a73ef1a69a3b13090f61e30f762aa67))
+* **Reddit:** Add support for `2026.48.2`, `2026.49.0`, `2026.50.0`, and `2026.51.0` ([d14d583](https://github.com/jkennethcarino/adobo/commit/d14d583e561d351c11bdaa4476d562723bbace3b))
+
 ## [2.0.1](https://github.com/jkennethcarino/adobo/compare/v2.0.0...v2.0.1) (2026-11-21)
 
 ### Bug Fixes
