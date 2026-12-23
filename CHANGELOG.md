@@ -1,3 +1,11 @@
+## [2.1.0-dev.1](https://github.com/jkennethcarino/adobo/compare/v2.0.2-dev.1...v2.1.0-dev.1) (2026-12-23)
+
+### Features
+
+* **IMDb:** Add `Disable app rating dialog` patch ([4bf5d16](https://github.com/jkennethcarino/adobo/commit/4bf5d1602ecee15270a1ec20e16040e163c94d69))
+* **IMDb:** Add `Disable forced update dialog` patch ([9c86e0b](https://github.com/jkennethcarino/adobo/commit/9c86e0b1cbbf598547728eb1aa42e6d82779a0f6))
+* **IMDb:** Add `Disable Improve your suggestions dialog` patch ([a91feca](https://github.com/jkennethcarino/adobo/commit/a91feca5d3698faba892b3e631991c61a6efb696))
+
 ## [2.0.2-dev.1](https://github.com/jkennethcarino/adobo/compare/v2.0.1...v2.0.2-dev.1) (2026-12-23)
 
 ### Updated App Support

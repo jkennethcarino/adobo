@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.0.2-dev.1** (`dev`) · **55 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.1.0-dev.1** (`dev`) · **58 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -43,6 +43,9 @@
 
 | Patch | Details |
 |---|---|
+| **Disable Improve your suggestions dialog** | Prevents the "Improve your suggestions" rating dialog from being shown. |
+| **Disable app rating dialog** | Prevents the "Like the IMDb app?" rating dialog from being shown. |
+| **Disable forced update dialog** | Disables the forced update dialog on an outdated app version. |
 | **Remove IMDb's ads, trackers, and analytics** | Removes ads, trackers, and analytics in the IMDb app. |
 
 ---
