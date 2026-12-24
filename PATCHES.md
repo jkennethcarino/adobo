@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.1.0-dev.1** (`dev`) · **58 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.1.0-dev.2** (`dev`) · **59 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -100,6 +100,7 @@
 | **Disable Google Safe Browsing in WebView** | Disables the Google Safe Browsing checks in WebView. This doesn't apply to WebView within the SDK Runtime. |
 | **Disable metrics collection in WebView** | Disables the collection of diagnostic data or usage statistics that are sent to Google. |
 | **Disable mobile ads** | Disables banner, interstitial, and other ad formats.<br><sub>Options: AppLovin MAX, BIGO, Google AdMob, +8 more</sub> |
+| **Disable sensors** | Disables access to built-in sensors that measure motion, orientation, and environmental conditions.<br><sub>Options: Accelerometer, Magnetic field, Orientation, +32 more</sub> |
 | **Remove internet permission** | Removes unnecessary internet permission from apps that can still work without internet access. |
 | **Remove screenshot detection** | Prevents the app from detecting when a screenshot is taken. |
 | **Replace Google Maps API key** | Replaces the Google Maps API key with a custom key.<br><sub>Options: Maps API Key</sub> |

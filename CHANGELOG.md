@@ -1,3 +1,9 @@
+## [2.1.0-dev.2](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.1...v2.1.0-dev.2) (2026-12-24)
+
+### Features
+
+* Add universal `Disable sensors` patch ([0458112](https://github.com/jkennethcarino/adobo/commit/0458112d6e080bd857a4c2163d9eb0ec134feea1))
+
 ## [2.1.0-dev.1](https://github.com/jkennethcarino/adobo/compare/v2.0.2-dev.1...v2.1.0-dev.1) (2026-12-23)
 
 ### Features

@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-23T15:37:23",
-  "description": "## [2.1.0-dev.1](https://github.com/jkennethcarino/adobo/compare/v2.0.2-dev.1...v2.1.0-dev.1) (2026-12-23)\n\n### Features\n\n* **IMDb:** Add `Disable app rating dialog` patch ([4bf5d16](https://github.com/jkennethcarino/adobo/commit/4bf5d1602ecee15270a1ec20e16040e163c94d69))\n* **IMDb:** Add `Disable forced update dialog` patch ([9c86e0b](https://github.com/jkennethcarino/adobo/commit/9c86e0b1cbbf598547728eb1aa42e6d82779a0f6))\n* **IMDb:** Add `Disable Improve your suggestions dialog` patch ([a91feca](https://github.com/jkennethcarino/adobo/commit/a91feca5d3698faba892b3e631991c61a6efb696))",
-  "download_url": "https://github.com/jkennethcarino/adobo/releases/download/v2.1.0-dev.1/patches-2.1.0-dev.1.mpp",
+  "created_at": "2026-12-24T14:46:21",
+  "description": "## [2.1.0-dev.2](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.1...v2.1.0-dev.2) (2026-12-24)\n\n### Features\n\n* Add universal `Disable sensors` patch ([0458112](https://github.com/jkennethcarino/adobo/commit/0458112d6e080bd857a4c2163d9eb0ec134feea1))",
+  "download_url": "https://github.com/jkennethcarino/adobo/releases/download/v2.1.0-dev.2/patches-2.1.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "2.1.0-dev.1",
+  "version": "2.1.0-dev.2",
   "public_key": "mIoxsHlobyL7P6VWwBAUUSXBJ5fyqMe9iqM1f3+LlF0="
 }

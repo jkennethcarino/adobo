@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "2.1.0-dev.1",
+  "version": "2.1.0-dev.2",
   "patches": [
     {
       "name": "Always-incognito mode",
@@ -995,6 +995,330 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Disable sensors",
+      "description": "Disables access to built-in sensors that measure motion, orientation, and environmental conditions.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "disableAccelerometer",
+          "title": "Accelerometer",
+          "description": "Disable the accelerometer sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableMagneticField",
+          "title": "Magnetic field",
+          "description": "Disable the magnetic field sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableOrientation",
+          "title": "Orientation",
+          "description": "Disable the orientation sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGyroscope",
+          "title": "Gyroscope",
+          "description": "Disable the gyroscope sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableLight",
+          "title": "Light",
+          "description": "Disable the light sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disablePressure",
+          "title": "Pressure",
+          "description": "Disable the pressure sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableTemperature",
+          "title": "Temperature",
+          "description": "Disable the temperature sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableProximity",
+          "title": "Proximity",
+          "description": "Disable the proximity sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGravity",
+          "title": "Gravity",
+          "description": "Disable the gravity sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableLinearAcceleration",
+          "title": "Linear acceleration",
+          "description": "Disable the linear acceleration sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableRotationVector",
+          "title": "Rotation vector",
+          "description": "Disable the rotation vector sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableRelativeHumidity",
+          "title": "Relative humidity",
+          "description": "Disable the relative humidity sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableAmbientTemperature",
+          "title": "Ambient temperature",
+          "description": "Disable the ambient temperature sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableMagneticFieldUncalibrated",
+          "title": "Magnetic field (uncalibrated)",
+          "description": "Disable the magnetic field (uncalibrated) sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGameRotationVector",
+          "title": "Game rotation vector",
+          "description": "Disable the game rotation vector sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGyroscopeUncalibrated",
+          "title": "Gyroscope (uncalibrated)",
+          "description": "Disable the gyroscope (uncalibrated) sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableSignificantMotion",
+          "title": "Significant motion",
+          "description": "Disable the significant motion sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableStepDetector",
+          "title": "Step detector",
+          "description": "Disable the step detector sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableStepCounter",
+          "title": "Step counter",
+          "description": "Disable the step counter sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGeomagneticRotationVector",
+          "title": "Geomagnetic rotation vector",
+          "description": "Disable the geomagnetic rotation vector sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableHeartRate",
+          "title": "Heart rate",
+          "description": "Disable the heart rate sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disablePose6Dof",
+          "title": "Pose 6DOF",
+          "description": "Disable the pose 6dof sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableStationaryDetect",
+          "title": "Stationary detect",
+          "description": "Disable the stationary detect sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableMotionDetect",
+          "title": "Motion detect",
+          "description": "Disable the motion detect sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableHeartBeat",
+          "title": "Heart beat",
+          "description": "Disable the heart beat sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableLowLatencyOffBodyDetect",
+          "title": "Low latency off-body detect",
+          "description": "Disable the low latency off-body detect sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableAccelerometerUncalibrated",
+          "title": "Accelerometer (uncalibrated)",
+          "description": "Disable the accelerometer (uncalibrated) sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableHingeAngle",
+          "title": "Hinge angle",
+          "description": "Disable the hinge angle sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableHeadTracker",
+          "title": "Head tracker",
+          "description": "Disable the head tracker sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableAccelerometerLimitedAxes",
+          "title": "Accelerometer limited axes",
+          "description": "Disable the accelerometer limited axes sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGyroscopeLimitedAxes",
+          "title": "Gyroscope limited axes",
+          "description": "Disable the gyroscope limited axes sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableAccelerometerLimitedAxesUncalibrated",
+          "title": "Accelerometer limited axes (uncalibrated)",
+          "description": "Disable the accelerometer limited axes (uncalibrated) sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGyroscopeLimitedAxesUncalibrated",
+          "title": "Gyroscope limited axes (uncalibrated)",
+          "description": "Disable the gyroscope limited axes (uncalibrated) sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableHeading",
+          "title": "Heading",
+          "description": "Disable the heading sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableVendorSensors",
+          "title": "Vendor sensors",
+          "description": "Disable vendor-specific and private sensors.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Enable OCR feature",
