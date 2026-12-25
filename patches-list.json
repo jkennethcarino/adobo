@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "2.1.0-dev.2",
+  "version": "2.1.0-dev.3",
   "patches": [
     {
       "name": "Always-incognito mode",
@@ -1901,6 +1901,60 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Hide installed apps",
+      "description": "Hides user-installed apps, system apps, or both from the installed app lists and query results this app sees. Other apps can still see them.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "hideUserInstalledApps",
+          "title": "Hide user-installed apps",
+          "description": "Hide apps installed by the user.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideSystemInstalledApps",
+          "title": "Hide system apps",
+          "description": "Hide pre-installed and updated system apps.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hidePatchedApp",
+          "title": "Hide the patched app itself",
+          "description": "Also hide this app from its own results.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "includedPackages",
+          "title": "Included package names",
+          "description": "Package names of apps that should always appear in results, even if user-installed or system apps are hidden.",
+          "required": false,
+          "type": "kotlin.collections.List<kotlin.String>",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "excludedPackages",
+          "title": "Excluded package names",
+          "description": "Package names of apps that should always be hidden from results, even if user-installed or system apps are shown.",
+          "required": false,
+          "type": "kotlin.collections.List<kotlin.String>",
+          "default": null,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Hide mod queue's auto-enforce banner",

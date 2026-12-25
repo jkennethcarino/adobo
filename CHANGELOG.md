@@ -1,3 +1,9 @@
+## [2.1.0-dev.3](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.2...v2.1.0-dev.3) (2026-12-25)
+
+### Features
+
+* Add universal `Hide installed apps` patch ([0f506f5](https://github.com/jkennethcarino/adobo/commit/0f506f56561289ce74f45f42c8b801f5dbbf76c8))
+
 ## [2.1.0-dev.2](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.1...v2.1.0-dev.2) (2026-12-24)
 
 ### Features
