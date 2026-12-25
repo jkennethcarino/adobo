@@ -61,3 +61,55 @@ internal object HtmlViewLoadDataImplFingerprint : Fingerprint(
         )
     )
 )
+
+internal object IsBrazeAllowedFingerprint : Fingerprint(
+    definingClass = "/user/privacy/UserPrivacy;",
+    name = "isBrazeAllowed",
+    returnType = "Z"
+)
+
+internal object ConfigureBrazeFingerprint : Fingerprint(
+    definingClass = "/braze/BrazeDynamicConfig;",
+    name = "configureBraze",
+    returnType = "V"
+)
+
+internal object IsBrazeActiveFingerprint : Fingerprint(
+    definingClass = "/braze/BrazeCoordinator;",
+    name = "isBrazeActive",
+    returnType = "Z"
+)
+
+internal object PrerollDirectiveGetShowPrerollFingerprint : Fingerprint(
+    definingClass = "/data/video/pojo/PrerollDirective;",
+    name = "getShowPreroll",
+    returnType = "Z"
+)
+
+internal object AdParametersGetShowPreRollFingerprint : Fingerprint(
+    definingClass = "/advertising/adparameters/AdParameters;",
+    name = "getShowPreRoll",
+    returnType = "Z"
+)
+
+internal object GetAppVideoAdRequestFingerprint : Fingerprint(
+    definingClass = "/videoplayback/fragment/VideoPlaybackFragment;",
+    name = "getAppVideoAdRequest",
+    returnType = $$"/VideoPlaybackFragment$AppVideoAdRequest;"
+)
+
+internal object GetPromotedVideoAdFragmentFingerprint : Fingerprint(
+    definingClass = "/advertising/network/PromotedVideoAdFragmentWrapper;",
+    name = "getPromotedVideoAdFragment",
+    returnType = "/PromotedVideoAdFragment;"
+)
+
+internal object GetVerticalVideoDisplayAdFingerprint : Fingerprint(
+    definingClass = "/video/feed/VerticalVideoDisplayAdsDataSource;",
+    name = "getVerticalVideoDisplayAd",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf(
+        "Ljava/lang/Double;",
+        "Lkotlin/coroutines/Continuation;"
+    )
+)

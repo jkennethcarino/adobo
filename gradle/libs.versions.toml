@@ -1,18 +1,21 @@
 [versions]
-agp = "9.5.1"
+agp = "9.5.3"
 animalsniffer = "2.0.1"
 gson = "2.15.0"
 gummy-bears = "0.16.0"
 hidden-api-bypass = "6.1"
-morphe-patches-library = "2.3.0"
-morphe-patcher = "2.5.0"
-smali = "4220ae75f7"
+morphe-patches-library = "2.4.1"
+morphe-patcher = "2.9.1"
+smali = "a68ae1212f"
 
 [libraries]
 android-api-signature = { module = "com.toasttab.android:gummy-bears-api-26", version.ref = "gummy-bears" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 lsposed-hiddenApiBypass = { module = "org.lsposed.hiddenapibypass:hiddenapibypass", version.ref = "hidden-api-bypass" }
-morphe-patches-library = { module = "app.morphe:morphe-patches-library", version.ref = "morphe-patches-library" }
+# Gradle plugins adds the dependency during build, this declaration is here only for dependabot to provide updates.
+#noinspection UnusedVersionCatalogEntry
+morphe-patcher = { module = "io.github.morpheapp:morphe-patcher", version.ref = "morphe-patcher" }
+morphe-patches-library = { module = "io.github.morpheapp:morphe-patches-library", version.ref = "morphe-patches-library" }
 
 [plugins]
 android-library = { id = "com.android.library", version.ref = "agp" }

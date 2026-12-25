@@ -1,7 +1,7 @@
 package dev.jkcarino.adobo.patches.reddit.layout.moderation.autoenforcebanner
 
 import app.morphe.patcher.patch.patch
-import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import dev.jkcarino.adobo.patches.reddit.misc.firebase.spoofCertificateHashPatch
 import dev.jkcarino.adobo.patches.reddit.shared.COMPATIBILITY_REDDIT
 import dev.jkcarino.adobo.patches.shared.UnitFingerprint

@@ -1,3 +1,31 @@
+## [2.1.0-dev.3](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.2...v2.1.0-dev.3) (2026-12-25)
+
+### Features
+
+* Add universal `Hide installed apps` patch ([0f506f5](https://github.com/jkennethcarino/adobo/commit/0f506f56561289ce74f45f42c8b801f5dbbf76c8))
+
+## [2.1.0-dev.2](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.1...v2.1.0-dev.2) (2026-12-24)
+
+### Features
+
+* Add universal `Disable sensors` patch ([0458112](https://github.com/jkennethcarino/adobo/commit/0458112d6e080bd857a4c2163d9eb0ec134feea1))
+
+## [2.1.0-dev.1](https://github.com/jkennethcarino/adobo/compare/v2.0.2-dev.1...v2.1.0-dev.1) (2026-12-23)
+
+### Features
+
+* **IMDb:** Add `Disable app rating dialog` patch ([4bf5d16](https://github.com/jkennethcarino/adobo/commit/4bf5d1602ecee15270a1ec20e16040e163c94d69))
+* **IMDb:** Add `Disable forced update dialog` patch ([9c86e0b](https://github.com/jkennethcarino/adobo/commit/9c86e0b1cbbf598547728eb1aa42e6d82779a0f6))
+* **IMDb:** Add `Disable Improve your suggestions dialog` patch ([a91feca](https://github.com/jkennethcarino/adobo/commit/a91feca5d3698faba892b3e631991c61a6efb696))
+
+## [2.0.2-dev.1](https://github.com/jkennethcarino/adobo/compare/v2.0.1...v2.0.2-dev.1) (2026-12-23)
+
+### Updated App Support
+
+* **9GAG:** Add support for `8.30.07` ([681697f](https://github.com/jkennethcarino/adobo/commit/681697fbae6746ae2f35949b0c44cb612afb8890))
+* **IMDb:** Add support for the latest version ([3a46daa](https://github.com/jkennethcarino/adobo/commit/3a46daa79a73ef1a69a3b13090f61e30f762aa67))
+* **Reddit:** Add support for `2026.48.2`, `2026.49.0`, `2026.50.0`, and `2026.51.0` ([d14d583](https://github.com/jkennethcarino/adobo/commit/d14d583e561d351c11bdaa4476d562723bbace3b))
+
 ## [2.0.1](https://github.com/jkennethcarino/adobo/compare/v2.0.0...v2.0.1) (2026-11-21)
 
 ### Bug Fixes

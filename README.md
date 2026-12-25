@@ -24,15 +24,15 @@ patching tool for modifying apps like YouTube and Reddit to block ads and add ne
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v2.0.1](https://github.com/jkennethcarino/adobo/releases/tag/v2.0.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**55 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v2.1.0-dev.3](https://github.com/jkennethcarino/adobo/releases/tag/v2.1.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**60 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | App | Package name | Supported versions | Patches |
 |---|---|---|---|
-| [**9GAG**](PATCHES.md#9gag) | [`com.ninegag.android.app`](https://play.google.com/store/apps/details?id=com.ninegag.android.app) | `8.30.04`, `8.29.08`, `8.26.1`, `8.25.1`, `8.24.8` | 3 |
+| [**9GAG**](PATCHES.md#9gag) | [`com.ninegag.android.app`](https://play.google.com/store/apps/details?id=com.ninegag.android.app) | `8.30.07`, `8.29.08`, `8.26.1`, `8.25.1`, `8.24.8` | 3 |
 | [**Gboard**](PATCHES.md#gboard) | [`com.google.android.inputmethod.latin`](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin) | `Any` | 10 |
-| [**IMDb**](PATCHES.md#imdb) | [`com.imdb.mobile`](https://play.google.com/store/apps/details?id=com.imdb.mobile) | `Any` | 1 |
-| [**Reddit**](PATCHES.md#reddit) | [`com.reddit.frontpage`](https://play.google.com/store/apps/details?id=com.reddit.frontpage) | `2026.47.0`, `2026.46.0`, `2026.45.0`, `2026.44.0`, `2026.24.0` | 28 |
-| [**Universal**](PATCHES.md#universal) | - | `Any` | 13 |
+| [**IMDb**](PATCHES.md#imdb) | [`com.imdb.mobile`](https://play.google.com/store/apps/details?id=com.imdb.mobile) | `Any` | 4 |
+| [**Reddit**](PATCHES.md#reddit) | [`com.reddit.frontpage`](https://play.google.com/store/apps/details?id=com.reddit.frontpage) | `2026.51.0`, `2026.50.0`, `2026.49.0`, `2026.48.2`, `2026.24.0` | 28 |
+| [**Universal**](PATCHES.md#universal) | - | `Any` | 15 |
 <!-- PATCHES_END -->
 
 ## Getting Started

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.0.1** (`main`) · **55 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.1.0-dev.3** (`dev`) · **60 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -8,7 +8,7 @@
 
 **Package name:** `com.ninegag.android.app`
 
-**Supported versions:** `8.30.04`, `8.29.08`, `8.26.1`, `8.25.1`, `8.24.8`
+**Supported versions:** `8.30.07`, `8.29.08`, `8.26.1`, `8.25.1`, `8.24.8`
 
 | Patch | Details |
 |---|---|
@@ -43,6 +43,9 @@
 
 | Patch | Details |
 |---|---|
+| **Disable Improve your suggestions dialog** | Prevents the "Improve your suggestions" rating dialog from being shown. |
+| **Disable app rating dialog** | Prevents the "Like the IMDb app?" rating dialog from being shown. |
+| **Disable forced update dialog** | Disables the forced update dialog on an outdated app version. |
 | **Remove IMDb's ads, trackers, and analytics** | Removes ads, trackers, and analytics in the IMDb app. |
 
 ---
@@ -51,7 +54,7 @@
 
 **Package name:** `com.reddit.frontpage`
 
-**Supported versions:** `2026.47.0`, `2026.46.0`, `2026.45.0`, `2026.44.0`, `2026.24.0`
+**Supported versions:** `2026.51.0`, `2026.50.0`, `2026.49.0`, `2026.48.2`, `2026.24.0`
 
 | Patch | Details |
 |---|---|
@@ -97,6 +100,8 @@
 | **Disable Google Safe Browsing in WebView** | Disables the Google Safe Browsing checks in WebView. This doesn't apply to WebView within the SDK Runtime. |
 | **Disable metrics collection in WebView** | Disables the collection of diagnostic data or usage statistics that are sent to Google. |
 | **Disable mobile ads** | Disables banner, interstitial, and other ad formats.<br><sub>Options: AppLovin MAX, BIGO, Google AdMob, +8 more</sub> |
+| **Disable sensors** | Disables access to built-in sensors that measure motion, orientation, and environmental conditions.<br><sub>Options: Accelerometer, Magnetic field, Orientation, +32 more</sub> |
+| **Hide installed apps** | Hides user-installed apps, system apps, or both from the installed app lists and query results this app sees. Other apps can still see them.<br><sub>Options: Hide user-installed apps, Hide system apps, Hide the patched app itself, +2 more</sub> |
 | **Remove internet permission** | Removes unnecessary internet permission from apps that can still work without internet access. |
 | **Remove screenshot detection** | Prevents the app from detecting when a screenshot is taken. |
 | **Replace Google Maps API key** | Replaces the Google Maps API key with a custom key.<br><sub>Options: Maps API Key</sub> |
