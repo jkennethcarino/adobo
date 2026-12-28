@@ -1,3 +1,13 @@
+## [2.1.0-dev.4](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.3...v2.1.0-dev.4) (2026-12-28)
+
+### Features
+
+* Add universal `Bypass VPN detection` patch ([efeb8b4](https://github.com/jkennethcarino/adobo/commit/efeb8b41c1ab2e234a2bbd1ccde7914ef8afd843))
+
+### Updated App Support
+
+* **Reddit:** Add support for `2026.52.0` ([21aeefc](https://github.com/jkennethcarino/adobo/commit/21aeefca721dd97f6a2a1f7c4fb4e612da9e68a5))
+
 ## [2.1.0-dev.3](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.2...v2.1.0-dev.3) (2026-12-25)
 
 ### Features

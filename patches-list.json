@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "2.1.0-dev.3",
+  "version": "2.1.0-dev.4",
   "patches": [
     {
       "name": "Always-incognito mode",
@@ -72,6 +72,14 @@
       ]
     },
     {
+      "name": "Bypass VPN detection",
+      "description": "Prevents the app from detecting an active VPN connection.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
+    },
+    {
       "name": "Change package name",
       "description": "Appends \".adobo\" to the package name by default. Changing the package name of the app can lead to unexpected issues.",
       "default": false,
@@ -136,6 +144,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -151,13 +166,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -413,6 +421,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -428,13 +443,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -556,6 +564,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -571,13 +586,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -613,6 +621,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -628,13 +643,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -670,6 +678,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -685,13 +700,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -727,6 +735,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -742,13 +757,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -900,6 +908,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -915,13 +930,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -957,6 +965,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -972,13 +987,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1488,6 +1496,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1503,13 +1518,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1605,6 +1613,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1620,13 +1635,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1662,6 +1670,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1677,13 +1692,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1719,6 +1727,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1734,13 +1749,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1776,6 +1784,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1791,13 +1806,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1833,6 +1841,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1848,13 +1863,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1974,6 +1982,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -1989,13 +2004,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2031,6 +2039,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2046,13 +2061,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2088,6 +2096,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2103,13 +2118,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2145,6 +2153,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2160,13 +2175,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2202,6 +2210,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2217,13 +2232,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2259,6 +2267,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2274,13 +2289,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2316,6 +2324,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2331,13 +2346,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2392,6 +2400,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2407,13 +2422,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2449,6 +2457,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2464,13 +2479,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2506,6 +2514,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2521,13 +2536,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2563,6 +2571,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2578,13 +2593,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2620,6 +2628,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2635,13 +2650,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2763,6 +2771,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2778,13 +2793,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2911,6 +2919,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "2026.52.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
               "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
@@ -2926,13 +2941,6 @@
             },
             {
               "version": "2026.49.0",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,

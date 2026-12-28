@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.1.0-dev.3** (`dev`) · **60 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.1.0-dev.4** (`dev`) · **61 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -54,7 +54,7 @@
 
 **Package name:** `com.reddit.frontpage`
 
-**Supported versions:** `2026.51.0`, `2026.50.0`, `2026.49.0`, `2026.48.2`, `2026.24.0`
+**Supported versions:** `2026.52.0`, `2026.51.0`, `2026.50.0`, `2026.49.0`, `2026.24.0`
 
 | Patch | Details |
 |---|---|
@@ -94,6 +94,7 @@
 | Patch | Details |
 |---|---|
 | **Block ads, trackers, and analytics** | Blocks ads, trackers, analytics, and unwanted content in apps and games using a hosts file.<br><sub>Options: Hosts file, Redirection IP, Wildcard blocking</sub> |
+| **Bypass VPN detection** | Prevents the app from detecting an active VPN connection. |
 | **Change package name** | Appends ".adobo" to the package name by default. Changing the package name of the app can lead to unexpected issues.<br><sub>Options: Package name, Update permissions, Update other permissions, +1 more</sub> |
 | **Deactivate Firebase Analytics** | Deactivates Firebase Analytics and removes its associated broadcast receivers and services. |
 | **Deactivate Firebase Performance Monitoring** | Deactivates the collection of performance data on app start up time, network requests, and other related metrics. |
