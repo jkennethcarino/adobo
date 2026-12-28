@@ -14,6 +14,10 @@ val COMPATIBILITY_REDDIT =
         ),
         targets = listOf(
             AppTarget(
+                version = "2026.52.0",
+                minSdk = 29
+            ),
+            AppTarget(
                 version = "2026.51.0",
                 minSdk = 29
             ),
@@ -23,10 +27,6 @@ val COMPATIBILITY_REDDIT =
             ),
             AppTarget(
                 version = "2026.49.0",
-                minSdk = 29
-            ),
-            AppTarget(
-                version = "2026.48.2",
                 minSdk = 29
             ),
             AppTarget(
