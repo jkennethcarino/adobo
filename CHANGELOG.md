@@ -1,3 +1,10 @@
+## [2.1.0-dev.5](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.4...v2.1.0-dev.5) (2026-12-29)
+
+### Features
+
+* **9GAG:** Add `Hide related posts` patch ([162533f](https://github.com/jkennethcarino/adobo/commit/162533fb289eafb37d78c080f31818ee8233fedb))
+* **9GAG:** Add `Hide video posts` patch ([eed1091](https://github.com/jkennethcarino/adobo/commit/eed10913611a552c925e87e2cb0efffd26526174))
+
 ## [2.1.0-dev.4](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.3...v2.1.0-dev.4) (2026-12-28)
 
 ### Features

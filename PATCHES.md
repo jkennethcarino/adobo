@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.1.0-dev.4** (`dev`) · **61 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.1.0-dev.5** (`dev`) · **63 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -13,6 +13,8 @@
 | Patch | Details |
 |---|---|
 | **Disable forced update dialog** | Disables the forced update dialog on an outdated app version. |
+| **Hide related posts** | Hides the "You May Also Like" section below comments. |
+| **Hide video posts** | Hides video and GIF posts from the feed.<br><sub>Options: Hide video posts, Hide GIF posts</sub> |
 | **Remove 9GAG's ads, trackers, and analytics** | Removes ads, trackers, and analytics in the 9GAG app. |
 | **Sanitize share links** | Removes the tracking query parameters from shared links. |
 
