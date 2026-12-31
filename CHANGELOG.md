@@ -1,3 +1,13 @@
+## [2.1.0-dev.6](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.5...v2.1.0-dev.6) (2026-12-31)
+
+### Features
+
+* **Block ads, trackers, and analytics:** Add support for AdGuard DNS filtering rules ([ec17f26](https://github.com/jkennethcarino/adobo/commit/ec17f2656ee1e6da6d488ab80ba8de4634a2728e))
+
+### Updated App Support
+
+* **Gboard:** Add support for the latest version ([82b1271](https://github.com/jkennethcarino/adobo/commit/82b12711d86266af1c178757e4931053ded07e50))
+
 ## [2.1.0-dev.5](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.4...v2.1.0-dev.5) (2026-12-29)
 
 ### Features

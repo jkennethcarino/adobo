@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "2.1.0-dev.5",
+  "version": "2.1.0-dev.6",
   "patches": [
     {
       "name": "Always-incognito mode",
@@ -42,7 +42,7 @@
         {
           "key": "hosts",
           "title": "Hosts file",
-          "description": "The hosts file containing hosts or domains you want to block. Select a file or paste the full file path.",
+          "description": "The hosts file containing hosts or domains you want to block.",
           "required": true,
           "type": "kotlin.String",
           "default": null,
@@ -56,14 +56,14 @@
           "type": "kotlin.String",
           "default": "0.0.0.0",
           "values": {
-            "Default": "0.0.0.0",
-            "localhost": "127.0.0.1"
+            "0.0.0.0": "0.0.0.0",
+            "127.0.0.1": "127.0.0.1"
           }
         },
         {
           "key": "isWildcard",
           "title": "Wildcard blocking",
-          "description": "When enabled, entries like \"example.com\" also block subdomains like \"www.example.com\" and \"sub.www.example.com\".",
+          "description": "When enabled, hosts entries like \"example.com\" also block subdomains like \"www.example.com\" and \"sub.www.example.com\". AdGuard rules such as \"||example.com^\" always block subdomains.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
