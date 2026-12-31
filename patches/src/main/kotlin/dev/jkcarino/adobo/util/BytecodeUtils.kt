@@ -3,11 +3,14 @@ package dev.jkcarino.adobo.util
 import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.proxy.mutableTypes.encodedValue.MutableBooleanEncodedValue
+import app.morphe.patcher.util.proxy.mutableTypes.encodedValue.MutableStringEncodedValue
 import app.morphe.patcher.util.returnEarly
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Field
 import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.value.EncodedValue
+import com.android.tools.smali.dexlib2.immutable.value.ImmutableBooleanEncodedValue
+import com.android.tools.smali.dexlib2.immutable.value.ImmutableStringEncodedValue
 
 /**
  * Finds and returns the first matching field in the class that matches the given [field].
@@ -19,15 +22,6 @@ import com.android.tools.smali.dexlib2.iface.value.EncodedValue
 fun MutableClass.findMutableFieldOf(field: Field) = this.fields.first {
     it.name == field.name && it.type == field.type
 }
-
-/**
- * Returns the [Field]'s initial value as [T] or null if the initial value is not of type [T].
- *
- * @receiver Field The field to extract the encoded value from.
- * @return The encoded value as type [T], or null if not applicable.
- */
-inline fun <reified T : EncodedValue> Field.getEncodedValue() =
-    this.initialValue as? T
 
 /**
  * Filters methods of this class based on the [predicate]. Only methods with
@@ -60,6 +54,40 @@ fun ClassDef.filterMethods(
 fun List<ClassDef>.filterMethods(
     predicate: (ClassDef, Method) -> Boolean,
 ): List<Method> = flatMap { it.filterMethods(predicate) }
+
+/**
+ * Sets the initial value of a static boolean field in this class.
+ *
+ * @receiver MutableClass The class containing the field.
+ * @param fieldName The name of the static boolean field.
+ * @param value The initial value to set.
+ */
+fun MutableClass.setStaticBooleanField(fieldName: String, value: Boolean) {
+    staticFields
+        .first { field -> field.name == fieldName }
+        .setInitialValue(
+            MutableBooleanEncodedValue(
+                booleanEncodedValue = ImmutableBooleanEncodedValue.forBoolean(value)
+            )
+        )
+}
+
+/**
+ * Sets the initial value of a static string field in this class.
+ *
+ * @receiver MutableClass The class containing the field.
+ * @param fieldName The name of the static string field.
+ * @param value The initial value to set.
+ */
+fun MutableClass.setStaticStringField(fieldName: String, value: String) {
+    staticFields
+        .first { field -> field.name == fieldName }
+        .setInitialValue(
+            MutableStringEncodedValue(
+                stringEncodedValue = ImmutableStringEncodedValue(value)
+            )
+        )
+}
 
 /**
  * Injects an early return into the mutable method, returning the

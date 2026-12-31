@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.0.1** (`main`) · **55 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.1.0-dev.7** (`dev`) · **63 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -8,11 +8,13 @@
 
 **Package name:** `com.ninegag.android.app`
 
-**Supported versions:** `8.30.04`, `8.29.08`, `8.26.1`, `8.25.1`, `8.24.8`
+**Supported versions:** `8.30.07`, `8.29.08`, `8.26.1`, `8.25.1`, `8.24.8`
 
 | Patch | Details |
 |---|---|
 | **Disable forced update dialog** | Disables the forced update dialog on an outdated app version. |
+| **Hide related posts** | Hides the "You May Also Like" section below comments. |
+| **Hide video posts** | Hides video and GIF posts from the feed.<br><sub>Options: Hide video posts, Hide GIF posts</sub> |
 | **Remove 9GAG's ads, trackers, and analytics** | Removes ads, trackers, and analytics in the 9GAG app. |
 | **Sanitize share links** | Removes the tracking query parameters from shared links. |
 
@@ -43,6 +45,9 @@
 
 | Patch | Details |
 |---|---|
+| **Disable Improve your suggestions dialog** | Prevents the "Improve your suggestions" rating dialog from being shown. |
+| **Disable app rating dialog** | Prevents the "Like the IMDb app?" rating dialog from being shown. |
+| **Disable forced update dialog** | Disables the forced update dialog on an outdated app version. |
 | **Remove IMDb's ads, trackers, and analytics** | Removes ads, trackers, and analytics in the IMDb app. |
 
 ---
@@ -51,7 +56,7 @@
 
 **Package name:** `com.reddit.frontpage`
 
-**Supported versions:** `2026.47.0`, `2026.46.0`, `2026.45.0`, `2026.44.0`, `2026.24.0`
+**Supported versions:** `2026.52.0`, `2026.51.0`, `2026.50.0`, `2026.49.0`, `2026.24.0`
 
 | Patch | Details |
 |---|---|
@@ -91,12 +96,15 @@
 | Patch | Details |
 |---|---|
 | **Block ads, trackers, and analytics** | Blocks ads, trackers, analytics, and unwanted content in apps and games using a hosts file.<br><sub>Options: Hosts file, Redirection IP, Wildcard blocking</sub> |
+| **Bypass VPN detection** | Prevents the app from detecting an active VPN connection. |
 | **Change package name** | Appends ".adobo" to the package name by default. Changing the package name of the app can lead to unexpected issues.<br><sub>Options: Package name, Update permissions, Update other permissions, +1 more</sub> |
 | **Deactivate Firebase Analytics** | Deactivates Firebase Analytics and removes its associated broadcast receivers and services. |
 | **Deactivate Firebase Performance Monitoring** | Deactivates the collection of performance data on app start up time, network requests, and other related metrics. |
 | **Disable Google Safe Browsing in WebView** | Disables the Google Safe Browsing checks in WebView. This doesn't apply to WebView within the SDK Runtime. |
 | **Disable metrics collection in WebView** | Disables the collection of diagnostic data or usage statistics that are sent to Google. |
 | **Disable mobile ads** | Disables banner, interstitial, and other ad formats.<br><sub>Options: AppLovin MAX, BIGO, Google AdMob, +8 more</sub> |
+| **Disable sensors** | Disables access to built-in sensors that measure motion, orientation, and environmental conditions.<br><sub>Options: Accelerometer, Magnetic field, Orientation, +32 more</sub> |
+| **Hide installed apps** | Hides user-installed apps, system apps, or both from the installed app lists and query results this app sees. Other apps can still see them.<br><sub>Options: Hide user-installed apps, Hide system apps, Hide the patched app itself, +2 more</sub> |
 | **Remove internet permission** | Removes unnecessary internet permission from apps that can still work without internet access. |
 | **Remove screenshot detection** | Prevents the app from detecting when a screenshot is taken. |
 | **Replace Google Maps API key** | Replaces the Google Maps API key with a custom key.<br><sub>Options: Maps API Key</sub> |

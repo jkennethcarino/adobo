@@ -1,191 +1,110 @@
 package dev.jkcarino.adobo.patches.all.contentblocker.hosts
 
+import dev.jkcarino.adobo.patches.all.contentblocker.hosts.parsing.parseBlocklist
+import dev.jkcarino.adobo.patches.all.contentblocker.hosts.rules.AdGuardRules
+import dev.jkcarino.adobo.patches.all.contentblocker.hosts.util.domainSuffixes
+import dev.jkcarino.adobo.patches.all.contentblocker.hosts.util.isBlockableHost
+import dev.jkcarino.adobo.patches.all.contentblocker.hosts.util.normalizedDomain
+import dev.jkcarino.adobo.patches.all.contentblocker.hosts.util.urlHostOrNull
 import java.io.File
-import java.net.IDN
-import java.net.URI
+import java.util.logging.Logger
 
+/**
+ * Matches hostnames against parsed hosts entries and AdGuard DNS rules.
+ *
+ * @property hostsEntries The normalized hosts-file and plain-domain entries.
+ * @property adGuardRules The parsed AdGuard DNS rules.
+ * @property ignoredRuleCount The number of unsupported rules that the parser skipped.
+ */
 class HostsBlocker private constructor(
-    private val blocklist: HashSet<String>,
+    private val hostsEntries: HashSet<String>,
+    private val adGuardRules: AdGuardRules,
+    val ignoredRuleCount: Int,
 ) {
     /**
-     * Checks if the given [host] is blocked based on the blocklist.
+     * Returns `true` if a hostname is blocked.
      *
-     * When [wildcard] is true (default), subdomain matching is performed. For example, if
-     * "example.com" is in the blocklist, then "example.com", "www.example.com", and
-     * "sub.www.example.com" would all be considered blocked. When [wildcard] is false,
-     * only exact host matches will be considered blocked.
-     *
-     * @param host The host to check.
-     * @param wildcard Whether to enable subdomain (wildcard) matching. Defaults to true.
-     * @return true if the host is blocked, false otherwise.
+     * @param host The hostname or URL to inspect.
+     * @param wildcard Whether hosts entries also block subdomains. The default is `true`.
+     * @return `true` if the hostname is blocked, or `false` otherwise.
      */
-    fun isBlocked(
-        host: String,
-        wildcard: Boolean = true,
-    ): Boolean {
-        if (host.isBlank()) return false
-
-        var normalizedHost = normalizeDomain(host)
-            .let(::extractHost)
-            ?.takeIf(::isHostValid)
+    fun isBlocked(host: String, wildcard: Boolean = true): Boolean {
+        val hostname = host.normalizedDomain()
+            .urlHostOrNull()
+            ?.takeIf { it.isBlockableHost() }
             ?: return false
 
-        if (blocklist.contains(normalizedHost)) {
-            return true
-        }
-        if (!wildcard) return false
-
-        while (normalizedHost.contains(DOT_CHAR)) {
-            normalizedHost = normalizedHost.substringAfter(DOT_CHAR)
-            if (blocklist.contains(normalizedHost)) {
-                return true
-            }
-        }
-        return false
-    }
-
-    fun close() {
-        blocklist.clear()
+        return adGuardRules.decide(hostname)
+            ?: (isHostsEntryBlocked(hostname, wildcard) ||
+                adGuardRules.isBlocked(hostname))
     }
 
     /**
-     * Normalizes a domain name to its ASCII-compatible form (Punycode) and in lowercase.
+     * Returns `true` if a hostname or one of its parent domains is in the hosts entries.
      *
-     * @param domain The domain name to be normalized.
-     * @return The normalized domain name in lowercase (e.g., "example.com" or "xn--48j0a0b.com").
+     * @param host The normalized hostname to inspect.
+     * @param wildcard Whether to include parent domains.
+     * @return `true` if a hosts entry blocks the hostname, or `false` otherwise.
      */
-    private fun normalizeDomain(domain: String): String {
-        val trimmedDomain = domain.trim().trimEnd('.')
-        return runCatching { IDN.toASCII(trimmedDomain) }
-            .getOrDefault(domain)
-            .lowercase()
+    private fun isHostsEntryBlocked(host: String, wildcard: Boolean): Boolean {
+        return if (wildcard) {
+            host.domainSuffixes().any { it in hostsEntries }
+        } else {
+            host in hostsEntries
+        }
+    }
+
+    /** Clears the parsed hosts entries and AdGuard DNS rules. */
+    fun close() {
+        hostsEntries.clear()
+        adGuardRules.clear()
     }
 
     companion object {
-        private const val COMMENT_CHAR = '#'
-        private const val SPACE_CHAR = ' '
-        private const val DOT_CHAR = '.'
-
-        private const val MAX_DOMAIN_LENGTH = 253
-        private const val MAX_PARTS = 127
-        private const val MIN_PARTS = 2
-        private const val MAX_PARTS_LENGTH = 63
-
-        private val RESERVED_HOSTNAMES = setOf(
-            "localhost",
-            "localhost6",
-            "localhost.localdomain",
-            "localhost6.localdomain6",
-            "local",
-            "broadcasthost",
-
-            // IPv4
-            "127.0.0.1",
-            "0.0.0.0",
-
-            // IPv6
-            "::1",
-            "ip6-localhost",
-            "ip6-loopback",
-            "ip6-localnet",
-            "ip6-mcastprefix",
-            "ip6-allnodes",
-            "ip6-allrouters",
-            "ip6-allhosts",
-        )
+        private val logger = Logger.getLogger(HostsBlocker::class.java.name)
 
         /**
-         * Creates an [HostsBlocker] instance by reading a blocklist from the given [file].
+         * Parses a blocklist from a file.
          *
-         * @param file The file containing the blocklist.
-         * @return An instance of [HostsBlocker] initialized with the blocklist from the file.
+         * @param file The file that contains the blocklist.
+         * @return A [HostsBlocker] instance for the parsed blocklist.
          */
-        fun fromFile(file: File): HostsBlocker {
-            val blocklist = hashSetOf<String>()
-            file.useLines { lines ->
-                parseLines(lines, blocklist)
-            }
-            return HostsBlocker(blocklist)
-        }
+        fun fromFile(file: File): HostsBlocker = file.useLines { load(it) }
 
         /**
-         * Creates an [HostsBlocker] instance by parsing a blocklist from the
-         * given multiline [input] string.
+         * Parses a blocklist from a string.
          *
-         * @param input The multiline string containing the blocklist.
-         * @return An instance of [HostsBlocker] initialized with the blocklist from the
-         *   input string.
+         * @param input The blocklist text to parse.
+         * @return A [HostsBlocker] instance for the parsed blocklist.
          */
-        fun fromString(input: String): HostsBlocker {
-            val blocklist = hashSetOf<String>()
-            val lines = input.lineSequence()
-            parseLines(lines, blocklist)
-            return HostsBlocker(blocklist)
-        }
+        fun fromString(input: String): HostsBlocker = load(input.lineSequence())
 
         /**
-         * Extracts the host from a given [input] string, which may be a URL or a hostname.
+         * Extracts the host from a hostname or URL.
          *
-         * @param input The input string.
+         * @param input The hostname or URL.
          * @return The extracted host, or `null` if extraction fails.
          */
-        fun extractHost(input: String): String? {
-            val urlWithScheme = if (input.contains("://")) input else "http://$input"
-            return runCatching { URI.create(urlWithScheme).host }.getOrNull()
-        }
+        fun extractHost(input: String): String? = input.urlHostOrNull()
 
         /**
-         * Parses blocklist lines and adds valid hosts to the output set.
+         * Parses blocklist lines and builds a [HostsBlocker] instance.
          *
-         * @param lines Sequence of lines to parse.
-         * @param out Mutable set to store valid hosts.
+         * @param lines The blocklist lines to parse.
+         * @return A [HostsBlocker] instance for the parsed blocklist.
          */
-        private fun parseLines(
-            lines: Sequence<String>,
-            out: MutableSet<String>,
-        ) {
-            for (line in lines) {
-                // 0.0.0.0 example.com # comment here -> 0.0.0.0 example.com
-                // example.com # comment here         -> example.com
-                // # comment only                     -> (ignored)
-                val trimmed = line.substringBefore(COMMENT_CHAR).trim()
-                if (trimmed.isBlank()) continue
-
-                // 0.0.0.0 example.com     -> example.com
-                // https://example.com/ads -> example.com
-                // http://ads.example.com  -> ads.example.com
-                val host =
-                    extractHost(
-                        trimmed
-                            .substringAfter(SPACE_CHAR)
-                            .trim()
-                    ) ?: continue
-
-                if (host in RESERVED_HOSTNAMES) continue
-
-                if (isHostValid(host)) {
-                    out.add(host.lowercase())
-                }
+        private fun load(lines: Sequence<String>): HostsBlocker {
+            val list = parseBlocklist(lines)
+            if (list.ignoredCount > 0) {
+                logger.info(
+                    "Ignored ${list.ignoredCount} unsupported rule(s) while parsing blocklist."
+                )
             }
-        }
-
-        /**
-         * Validates a host string based on length and format constraints.
-         *
-         * @param input The host string to validate.
-         * @return true if the host is valid, false otherwise.
-         */
-        private fun isHostValid(input: String): Boolean {
-            if (input.isBlank() || input.length > MAX_DOMAIN_LENGTH) return false
-            if (input.startsWith(DOT_CHAR) || input.endsWith(DOT_CHAR)) return false
-
-            val parts = input.split(DOT_CHAR)
-            if (parts.size !in MIN_PARTS..MAX_PARTS) return false
-
-            for (part in parts) {
-                if (part.length > MAX_PARTS_LENGTH) return false
-            }
-            return true
+            return HostsBlocker(
+                hostsEntries = list.hosts,
+                adGuardRules = AdGuardRules(list.rules),
+                ignoredRuleCount = list.ignoredCount
+            )
         }
     }
 }

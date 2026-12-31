@@ -1,6 +1,6 @@
 {
-  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.0.1",
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
+  "version": "2.1.0-dev.7",
   "patches": [
     {
       "name": "Always-incognito mode",
@@ -42,7 +42,7 @@
         {
           "key": "hosts",
           "title": "Hosts file",
-          "description": "The hosts file containing hosts or domains you want to block. Select a file or paste the full file path.",
+          "description": "The hosts file containing hosts or domains you want to block.",
           "required": true,
           "type": "kotlin.String",
           "default": null,
@@ -56,20 +56,28 @@
           "type": "kotlin.String",
           "default": "0.0.0.0",
           "values": {
-            "Default": "0.0.0.0",
-            "localhost": "127.0.0.1"
+            "0.0.0.0": "0.0.0.0",
+            "127.0.0.1": "127.0.0.1"
           }
         },
         {
           "key": "isWildcard",
           "title": "Wildcard blocking",
-          "description": "When enabled, entries like \"example.com\" also block subdomains like \"www.example.com\" and \"sub.www.example.com\".",
+          "description": "When enabled, hosts entries like \"example.com\" also block subdomains like \"www.example.com\" and \"sub.www.example.com\". AdGuard rules such as \"||example.com^\" always block subdomains.",
           "required": false,
           "type": "kotlin.Boolean",
           "default": true,
           "values": null
         }
       ]
+    },
+    {
+      "name": "Bypass VPN detection",
+      "description": "Prevents the app from detecting an active VPN connection.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": []
     },
     {
       "name": "Change package name",
@@ -136,28 +144,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -338,6 +346,64 @@
       "options": []
     },
     {
+      "name": "Disable Improve your suggestions dialog",
+      "description": "Prevents the \"Improve your suggestions\" rating dialog from being shown.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.imdb.mobile",
+          "name": "IMDb",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": [
+            "6a87e5e44564d487b1b759befb32c8c284ed0aa8ed52a277aedcad79de28a50d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable app rating dialog",
+      "description": "Prevents the \"Like the IMDb app?\" rating dialog from being shown.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.imdb.mobile",
+          "name": "IMDb",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": [
+            "6a87e5e44564d487b1b759befb32c8c284ed0aa8ed52a277aedcad79de28a50d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable bottom navigation bar auto-hide",
       "description": "Prevents the bottom navigation bar from hiding when scrolling down.",
       "default": false,
@@ -355,28 +421,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -387,6 +453,35 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable forced update dialog",
+      "description": "Disables the forced update dialog on an outdated app version.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.imdb.mobile",
+          "name": "IMDb",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": [
+            "6a87e5e44564d487b1b759befb32c8c284ed0aa8ed52a277aedcad79de28a50d"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
               "description": null
             }
           ]
@@ -412,7 +507,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.30.04",
+              "version": "8.30.07",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -469,28 +564,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -526,28 +621,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -583,28 +678,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -640,28 +735,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -813,28 +908,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -870,28 +965,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -908,6 +1003,330 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Disable sensors",
+      "description": "Disables access to built-in sensors that measure motion, orientation, and environmental conditions.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "disableAccelerometer",
+          "title": "Accelerometer",
+          "description": "Disable the accelerometer sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableMagneticField",
+          "title": "Magnetic field",
+          "description": "Disable the magnetic field sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableOrientation",
+          "title": "Orientation",
+          "description": "Disable the orientation sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGyroscope",
+          "title": "Gyroscope",
+          "description": "Disable the gyroscope sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableLight",
+          "title": "Light",
+          "description": "Disable the light sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disablePressure",
+          "title": "Pressure",
+          "description": "Disable the pressure sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableTemperature",
+          "title": "Temperature",
+          "description": "Disable the temperature sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableProximity",
+          "title": "Proximity",
+          "description": "Disable the proximity sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGravity",
+          "title": "Gravity",
+          "description": "Disable the gravity sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableLinearAcceleration",
+          "title": "Linear acceleration",
+          "description": "Disable the linear acceleration sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableRotationVector",
+          "title": "Rotation vector",
+          "description": "Disable the rotation vector sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableRelativeHumidity",
+          "title": "Relative humidity",
+          "description": "Disable the relative humidity sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableAmbientTemperature",
+          "title": "Ambient temperature",
+          "description": "Disable the ambient temperature sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableMagneticFieldUncalibrated",
+          "title": "Magnetic field (uncalibrated)",
+          "description": "Disable the magnetic field (uncalibrated) sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGameRotationVector",
+          "title": "Game rotation vector",
+          "description": "Disable the game rotation vector sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGyroscopeUncalibrated",
+          "title": "Gyroscope (uncalibrated)",
+          "description": "Disable the gyroscope (uncalibrated) sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableSignificantMotion",
+          "title": "Significant motion",
+          "description": "Disable the significant motion sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableStepDetector",
+          "title": "Step detector",
+          "description": "Disable the step detector sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableStepCounter",
+          "title": "Step counter",
+          "description": "Disable the step counter sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGeomagneticRotationVector",
+          "title": "Geomagnetic rotation vector",
+          "description": "Disable the geomagnetic rotation vector sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableHeartRate",
+          "title": "Heart rate",
+          "description": "Disable the heart rate sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disablePose6Dof",
+          "title": "Pose 6DOF",
+          "description": "Disable the pose 6dof sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableStationaryDetect",
+          "title": "Stationary detect",
+          "description": "Disable the stationary detect sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableMotionDetect",
+          "title": "Motion detect",
+          "description": "Disable the motion detect sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableHeartBeat",
+          "title": "Heart beat",
+          "description": "Disable the heart beat sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableLowLatencyOffBodyDetect",
+          "title": "Low latency off-body detect",
+          "description": "Disable the low latency off-body detect sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableAccelerometerUncalibrated",
+          "title": "Accelerometer (uncalibrated)",
+          "description": "Disable the accelerometer (uncalibrated) sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableHingeAngle",
+          "title": "Hinge angle",
+          "description": "Disable the hinge angle sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableHeadTracker",
+          "title": "Head tracker",
+          "description": "Disable the head tracker sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableAccelerometerLimitedAxes",
+          "title": "Accelerometer limited axes",
+          "description": "Disable the accelerometer limited axes sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGyroscopeLimitedAxes",
+          "title": "Gyroscope limited axes",
+          "description": "Disable the gyroscope limited axes sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableAccelerometerLimitedAxesUncalibrated",
+          "title": "Accelerometer limited axes (uncalibrated)",
+          "description": "Disable the accelerometer limited axes (uncalibrated) sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableGyroscopeLimitedAxesUncalibrated",
+          "title": "Gyroscope limited axes (uncalibrated)",
+          "description": "Disable the gyroscope limited axes (uncalibrated) sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableHeading",
+          "title": "Heading",
+          "description": "Disable the heading sensor.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "disableVendorSensors",
+          "title": "Vendor sensors",
+          "description": "Disable vendor-specific and private sensors.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Enable OCR feature",
@@ -1077,28 +1496,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1194,28 +1613,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1251,28 +1670,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1308,28 +1727,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1365,28 +1784,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1422,28 +1841,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1492,6 +1911,60 @@
       "options": []
     },
     {
+      "name": "Hide installed apps",
+      "description": "Hides user-installed apps, system apps, or both from the installed app lists and query results this app sees. Other apps can still see them.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": null,
+      "options": [
+        {
+          "key": "hideUserInstalledApps",
+          "title": "Hide user-installed apps",
+          "description": "Hide apps installed by the user.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideSystemInstalledApps",
+          "title": "Hide system apps",
+          "description": "Hide pre-installed and updated system apps.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "hidePatchedApp",
+          "title": "Hide the patched app itself",
+          "description": "Also hide this app from its own results.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "includedPackages",
+          "title": "Included package names",
+          "description": "Package names of apps that should always appear in results, even if user-installed or system apps are hidden.",
+          "required": false,
+          "type": "kotlin.collections.List<kotlin.String>",
+          "default": null,
+          "values": null
+        },
+        {
+          "key": "excludedPackages",
+          "title": "Excluded package names",
+          "description": "Package names of apps that should always be hidden from results, even if user-installed or system apps are shown.",
+          "required": false,
+          "type": "kotlin.collections.List<kotlin.String>",
+          "default": null,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Hide mod queue's auto-enforce banner",
       "description": "Hide the auto-enforce promotion banner in the mod queue.",
       "default": false,
@@ -1509,28 +1982,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1566,28 +2039,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1623,28 +2096,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1655,6 +2128,63 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide related posts",
+      "description": "Hides the \"You May Also Like\" section below comments.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.ninegag.android.app",
+          "name": "9GAG",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": [
+            "85581f5f4501c97a2c8bfa6f8942cfa829b0fc2d531288d6d77ce16ff30e4219"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.30.07",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": "8.29.08",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": "8.26.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": "8.25.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": "8.24.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
               "description": null
             }
           ]
@@ -1680,28 +2210,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1737,28 +2267,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1794,28 +2324,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1851,28 +2381,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1927,28 +2457,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -1984,28 +2514,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2022,6 +2552,82 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Hide video posts",
+      "description": "Hides video and GIF posts from the feed.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.ninegag.android.app",
+          "name": "9GAG",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": [
+            "85581f5f4501c97a2c8bfa6f8942cfa829b0fc2d531288d6d77ce16ff30e4219"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.30.07",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": "8.29.08",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": "8.26.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": "8.25.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            },
+            {
+              "version": "8.24.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 27,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "hideVideoPosts",
+          "title": "Hide video posts",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "hideGifPosts",
+          "title": "Hide GIF posts",
+          "description": null,
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Hide videos for you",
@@ -2041,28 +2647,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2098,28 +2704,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2155,28 +2761,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2212,7 +2818,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.30.04",
+              "version": "8.30.07",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -2298,28 +2904,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
@@ -2389,7 +2995,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.30.04",
+              "version": "8.30.07",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 27,
@@ -2446,28 +3052,28 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2026.47.0",
+              "version": "2026.52.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.46.0",
+              "version": "2026.51.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.45.0",
+              "version": "2026.50.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
               "description": null
             },
             {
-              "version": "2026.44.0",
+              "version": "2026.49.0",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,

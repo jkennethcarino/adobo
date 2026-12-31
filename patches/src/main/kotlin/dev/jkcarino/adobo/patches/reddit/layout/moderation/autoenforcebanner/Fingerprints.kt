@@ -1,15 +1,12 @@
 package dev.jkcarino.adobo.patches.reddit.layout.moderation.autoenforcebanner
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterAnywhere
-import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.InstructionLocation.MatchBeforeAnywhere
-import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.literal
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
-import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object AutoEnforceBannerFingerprint : Fingerprint(
@@ -17,26 +14,24 @@ internal object AutoEnforceBannerFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
     parameters = listOf("Ljava/lang/Object;"),
     filters = listOf(
-        anyInstruction(
-            literal(0x42200000),
-            opcode(Opcode.PACKED_SWITCH)
-        ),
+        opcode(Opcode.PACKED_SWITCH),
         opcode(Opcode.CHECK_CAST),
         opcode(Opcode.NEW_INSTANCE, MatchAfterWithin(1)),
-        opcode(Opcode.INVOKE_DIRECT, MatchAfterWithin(1)),
-        opcode(Opcode.NEW_INSTANCE, MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            parameters = listOf("I"),
+            returnType = "V",
+            location = MatchAfterWithin(1)
+        ),
+        newInstance(
+            type = "Landroidx/compose/runtime/internal/",
+            location = MatchAfterWithin(1)
+        ),
         anyInstruction(
-            string(
-                string = "\n      DELETE FROM",
-                comparison = StringComparisonType.STARTS_WITH,
-                location = MatchAfterAnywhere()
-            ),
-            string(
-                string = "\n      DELETE FROM",
-                comparison = StringComparisonType.STARTS_WITH,
-                location = MatchBeforeAnywhere()
-            ),
-            literal(-0x5294d540, location = MatchAfterImmediately())
+            literal(-0x2bf1aabf), // 2026.47.0+
+            literal(-0x5294d540), // 2026.46.0 and lower
+            location = MatchAfterWithin(1)
         )
     )
 )

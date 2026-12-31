@@ -14,7 +14,7 @@ val COMPATIBILITY_NINEGAG =
         ),
         targets = listOf(
             AppTarget(
-                version = "8.30.04",
+                version = "8.30.07",
                 minSdk = 27
             ),
             AppTarget(
