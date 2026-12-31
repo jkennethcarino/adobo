@@ -1,3 +1,9 @@
+## [2.1.0-dev.7](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.6...v2.1.0-dev.7) (2026-12-31)
+
+### Bug Fixes
+
+* **Block ads, trackers, and analytics:** Respect denyallow when matching badfilter rules ([3cd5236](https://github.com/jkennethcarino/adobo/commit/3cd523629d6f9fc06a74a5c1af5e9c2845bb2b86))
+
 ## [2.1.0-dev.6](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.5...v2.1.0-dev.6) (2026-12-31)
 
 ### Features

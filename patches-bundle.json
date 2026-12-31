@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-31T12:27:11",
-  "description": "## [2.1.0-dev.6](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.5...v2.1.0-dev.6) (2026-12-31)\n\n### Features\n\n* **Block ads, trackers, and analytics:** Add support for AdGuard DNS filtering rules ([ec17f26](https://github.com/jkennethcarino/adobo/commit/ec17f2656ee1e6da6d488ab80ba8de4634a2728e))\n\n### Updated App Support\n\n* **Gboard:** Add support for the latest version ([82b1271](https://github.com/jkennethcarino/adobo/commit/82b12711d86266af1c178757e4931053ded07e50))",
-  "download_url": "https://github.com/jkennethcarino/adobo/releases/download/v2.1.0-dev.6/patches-2.1.0-dev.6.mpp",
+  "created_at": "2026-12-31T14:36:15",
+  "description": "## [2.1.0-dev.7](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.6...v2.1.0-dev.7) (2026-12-31)\n\n### Bug Fixes\n\n* **Block ads, trackers, and analytics:** Respect denyallow when matching badfilter rules ([3cd5236](https://github.com/jkennethcarino/adobo/commit/3cd523629d6f9fc06a74a5c1af5e9c2845bb2b86))",
+  "download_url": "https://github.com/jkennethcarino/adobo/releases/download/v2.1.0-dev.7/patches-2.1.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "2.1.0-dev.6",
+  "version": "2.1.0-dev.7",
   "public_key": "mIoxsHlobyL7P6VWwBAUUSXBJ5fyqMe9iqM1f3+LlF0="
 }
