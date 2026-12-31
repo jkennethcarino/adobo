@@ -1,3 +1,29 @@
+## [2.1.0](https://github.com/jkennethcarino/adobo/compare/v2.0.1...v2.1.0) (2026-12-31)
+
+### Features
+
+* **9GAG:** Add `Hide related posts` patch ([162533f](https://github.com/jkennethcarino/adobo/commit/162533fb289eafb37d78c080f31818ee8233fedb))
+* **9GAG:** Add `Hide video posts` patch ([eed1091](https://github.com/jkennethcarino/adobo/commit/eed10913611a552c925e87e2cb0efffd26526174))
+* Add universal `Bypass VPN detection` patch ([efeb8b4](https://github.com/jkennethcarino/adobo/commit/efeb8b41c1ab2e234a2bbd1ccde7914ef8afd843))
+* Add universal `Disable sensors` patch ([0458112](https://github.com/jkennethcarino/adobo/commit/0458112d6e080bd857a4c2163d9eb0ec134feea1))
+* Add universal `Hide installed apps` patch ([0f506f5](https://github.com/jkennethcarino/adobo/commit/0f506f56561289ce74f45f42c8b801f5dbbf76c8))
+* **Block ads, trackers, and analytics:** Add support for AdGuard DNS filtering rules ([ec17f26](https://github.com/jkennethcarino/adobo/commit/ec17f2656ee1e6da6d488ab80ba8de4634a2728e))
+* **IMDb:** Add `Disable app rating dialog` patch ([4bf5d16](https://github.com/jkennethcarino/adobo/commit/4bf5d1602ecee15270a1ec20e16040e163c94d69))
+* **IMDb:** Add `Disable forced update dialog` patch ([9c86e0b](https://github.com/jkennethcarino/adobo/commit/9c86e0b1cbbf598547728eb1aa42e6d82779a0f6))
+* **IMDb:** Add `Disable Improve your suggestions dialog` patch ([a91feca](https://github.com/jkennethcarino/adobo/commit/a91feca5d3698faba892b3e631991c61a6efb696))
+
+### Bug Fixes
+
+* **Block ads, trackers, and analytics:** Respect denyallow when matching badfilter rules ([3cd5236](https://github.com/jkennethcarino/adobo/commit/3cd523629d6f9fc06a74a5c1af5e9c2845bb2b86))
+
+### Updated App Support
+
+* **9GAG:** Add support for `8.30.07` ([681697f](https://github.com/jkennethcarino/adobo/commit/681697fbae6746ae2f35949b0c44cb612afb8890))
+* **Gboard:** Add support for the latest version ([82b1271](https://github.com/jkennethcarino/adobo/commit/82b12711d86266af1c178757e4931053ded07e50))
+* **IMDb:** Add support for the latest version ([3a46daa](https://github.com/jkennethcarino/adobo/commit/3a46daa79a73ef1a69a3b13090f61e30f762aa67))
+* **Reddit:** Add support for `2026.48.2`, `2026.49.0`, `2026.50.0`, and `2026.51.0` ([d14d583](https://github.com/jkennethcarino/adobo/commit/d14d583e561d351c11bdaa4476d562723bbace3b))
+* **Reddit:** Add support for `2026.52.0` ([21aeefc](https://github.com/jkennethcarino/adobo/commit/21aeefca721dd97f6a2a1f7c4fb4e612da9e68a5))
+
 ## [2.1.0-dev.7](https://github.com/jkennethcarino/adobo/compare/v2.1.0-dev.6...v2.1.0-dev.7) (2026-12-31)
 
 ### Bug Fixes
