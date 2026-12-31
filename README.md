@@ -59,7 +59,7 @@ Morphe patches directly into Morphe Manager in just a click!
 4. Optional: Toggle on _Pre-release patches_ for early access to new features.
 5. Lastly, tap **Add** to import this patch source.
 
-> [!NOTE]
+> [!TIP]
 > **For advanced users:** Enable **Expert mode** to choose which patches to apply and configure their
 options, instead of using the default selections.
 
