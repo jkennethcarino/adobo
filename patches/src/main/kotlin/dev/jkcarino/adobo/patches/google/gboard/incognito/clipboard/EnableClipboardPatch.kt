@@ -1,7 +1,8 @@
 package dev.jkcarino.adobo.patches.google.gboard.incognito.clipboard
 
-import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import dev.jkcarino.adobo.patches.google.gboard.detection.signature.bypassSignaturePatch
 import dev.jkcarino.adobo.patches.google.gboard.shared.COMPATIBILITY_GBOARD
 
@@ -16,14 +17,13 @@ val enableClipboardPatch = patch(
 
     execute {
         OnPrimaryClipChangedFingerprint.method.apply {
-            val patternMatch = OnPrimaryClipChangedFingerprint.instructionMatches
-            val isIncognitoModeIndex = patternMatch.first().index
-            val returnVoidIndex = patternMatch.last().index
-            val instructionsToRemoveCount = (returnVoidIndex - isIncognitoModeIndex) + 1
+            val branch = OnPrimaryClipChangedFingerprint.instructionMatches[2]
+            val isIncognitoModeRegister =
+                branch.getInstruction<OneRegisterInstruction>().registerA
 
-            removeInstructions(
-                index = isIncognitoModeIndex,
-                count = instructionsToRemoveCount
+            addInstruction(
+                index = branch.index,
+                smaliInstructions = "const/4 v$isIncognitoModeRegister, 0x0"
             )
         }
     }
