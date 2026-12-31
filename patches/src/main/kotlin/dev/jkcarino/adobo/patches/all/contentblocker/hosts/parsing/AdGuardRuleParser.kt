@@ -59,7 +59,12 @@ internal fun parseNetworkRule(line: String): NetworkRule? {
 
     val trimmedPattern = patternText.trim()
     val pattern = parsePattern(trimmedPattern) ?: return null
-    val key = RuleKey(whitelist, important, trimmedPattern)
+    val key = RuleKey(
+        whitelist = whitelist,
+        important = important,
+        pattern = trimmedPattern.lowercase(),
+        denyAllowDomains = denyAllowDomains
+    )
 
     return NetworkRule(
         key = key,

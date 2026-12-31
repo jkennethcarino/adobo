@@ -30,11 +30,14 @@ internal sealed interface NetworkPattern {
  * @property whitelist Whether the rule is an exception rule.
  * @property important Whether the rule has the `$important` modifier.
  * @property pattern The rule pattern text.
+ * @property denyAllowDomains The domains excluded by `$denyallow`, or `null` when the rule has no
+ *   `$denyallow` modifier.
  */
 internal data class RuleKey(
     val whitelist: Boolean,
     val important: Boolean,
     val pattern: String,
+    val denyAllowDomains: List<String>?,
 )
 
 /**
