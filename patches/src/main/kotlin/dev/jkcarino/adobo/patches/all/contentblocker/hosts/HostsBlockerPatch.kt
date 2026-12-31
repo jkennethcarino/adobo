@@ -17,8 +17,7 @@ val hostsBlockerPatch = patch(
         key = "hosts",
         default = null,
         title = "Hosts file",
-        description = "The hosts file containing hosts or domains you want to block. " +
-            "Select a file or paste the full file path.",
+        description = "The hosts file containing hosts or domains you want to block.",
         required = true
     ) { filePath ->
         !filePath.isNullOrEmpty() && File(filePath.trim()).isFile
@@ -26,17 +25,16 @@ val hostsBlockerPatch = patch(
 
     val redirectionIpOption by stringOption(
         key = "redirectionIp",
-        default = DEFAULT_REDIRECTION_IP,
+        default = UNSPECIFIED_ADDRESS,
         values = mapOf(
-            "Default" to DEFAULT_REDIRECTION_IP,
-            "localhost" to "127.0.0.1"
+            UNSPECIFIED_ADDRESS to UNSPECIFIED_ADDRESS,
+            LOOPBACK_ADDRESS to LOOPBACK_ADDRESS
         ),
         title = "Redirection IP",
         description = "The IP address to redirect blocked domains to. " +
             "This will be used with your hosts list to block content.",
         required = true
     ) { ipAddress ->
-        // Basic validation but this doesn't validate whether the IP address is valid
         val ipAddressPattern = """^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$""".toRegex()
         !ipAddress.isNullOrEmpty() && ipAddress.matches(ipAddressPattern)
     }
@@ -45,8 +43,9 @@ val hostsBlockerPatch = patch(
         key = "isWildcard",
         default = true,
         title = "Wildcard blocking",
-        description = "When enabled, entries like \"example.com\" also block subdomains like " +
-            "\"www.example.com\" and \"sub.www.example.com\"."
+        description = "When enabled, hosts entries like \"example.com\" also block subdomains " +
+            "like \"www.example.com\" and \"sub.www.example.com\". AdGuard rules such as " +
+            "\"||example.com^\" always block subdomains."
     )
 
     dependsOn(

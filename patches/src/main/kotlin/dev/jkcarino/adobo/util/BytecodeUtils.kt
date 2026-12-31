@@ -9,7 +9,6 @@ import app.morphe.patcher.util.returnEarly
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Field
 import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.value.EncodedValue
 import com.android.tools.smali.dexlib2.immutable.value.ImmutableBooleanEncodedValue
 import com.android.tools.smali.dexlib2.immutable.value.ImmutableStringEncodedValue
 
@@ -23,15 +22,6 @@ import com.android.tools.smali.dexlib2.immutable.value.ImmutableStringEncodedVal
 fun MutableClass.findMutableFieldOf(field: Field) = this.fields.first {
     it.name == field.name && it.type == field.type
 }
-
-/**
- * Returns the [Field]'s initial value as [T] or null if the initial value is not of type [T].
- *
- * @receiver Field The field to extract the encoded value from.
- * @return The encoded value as type [T], or null if not applicable.
- */
-inline fun <reified T : EncodedValue> Field.getEncodedValue() =
-    this.initialValue as? T
 
 /**
  * Filters methods of this class based on the [predicate]. Only methods with
